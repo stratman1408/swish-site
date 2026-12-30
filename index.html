@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Swish ($SWISH) — Give kids with a dream their shot</title>
+<meta name="description" content="Swish ($SWISH) is a coin for the kids who come next. We look at Steph. We look at Joker. But one of those kids could be the next one." />
+<link rel="icon" href="https://passageone-payments-n47g4w.freebuff.site/swish.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#04070a;
+    --bg2:#070d11;
+    --panel:#0a1318;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#eef2f4;
+    --muted:#93a3ab;
+    --teal:#37f0cf;
+    --teal-deep:#0fb89c;
+    --teal-soft:rgba(55,240,207,.10);
+    --orange:#ff8a2b;
+    --max:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
+  .serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+
+  /* ambient glow */
+.glow-wrap{position:absolute;top:0;left:0;right:0;height:340px;overflow:hidden;pointer-events:none;z-index:0}
+.glow{
+    position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+    width:1000px;height:700px;pointer-events:none;z-index:0;
+    background:radial-gradient(closest-side,rgba(55,240,207,.16),rgba(15,184,156,.08) 42%,rgba(255,138,43,.05) 62%,rgba(4,7,10,0) 76%);
+  }
+
+  header{position:relative;z-index:2;overflow-x:clip;border-bottom:1px solid var(--line);background:rgba(4,7,10,.72);backdrop-filter:blur(10px)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid rgba(55,240,207,.5);box-shadow:0 0 18px rgba(55,240,207,.28)}
+  .brand-text{display:flex;flex-direction:column;line-height:1}
+  .brand-text b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:20px;letter-spacing:.01em}
+  .brand-text span{font-size:9px;letter-spacing:.30em;color:var(--teal);margin-top:4px}
+  nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  nav a:hover{color:var(--text)}
+  .nav-cta{
+    font-size:14px;color:var(--text);border:1px solid var(--line-strong);
+    border-radius:8px;padding:9px 16px;white-space:nowrap;transition:border-color .2s ease,background .2s ease;
+  }
+  .nav-cta:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+  section{position:relative;z-index:1;overflow-x:clip}
+
+  /* hero */
+  .hero{padding:96px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:7px 15px;margin-bottom:30px;background:rgba(255,255,255,.02);
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--teal);font-style:normal;box-shadow:0 0 10px var(--teal)}
+  h1{font-size:clamp(40px,6.2vw,70px);line-height:1.02;font-weight:400;max-width:13em}
+  h1 em{font-style:italic;color:var(--teal)}
+  h1 .orange{color:var(--orange)}
+  .lede{margin-top:24px;font-size:17.5px;color:var(--muted);max-width:34em;font-weight:300}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    height:50px;padding:0 26px;border-radius:9px;font-size:15px;font-weight:500;
+    transition:transform .18s ease,background .18s ease,border-color .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--teal);color:#03110e;font-weight:600}
+  .btn-primary:hover{background:#62f6dc}
+  .btn-ghost{border:1px solid var(--line-strong)}
+  .btn-ghost:hover{border-color:rgba(55,240,207,.5);background:rgba(255,255,255,.03)}
+
+  .trust{
+    margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:12px 30px;font-size:13px;color:var(--muted);
+  }
+  .trust span{display:inline-flex;align-items:center;gap:8px}
+  .tick{color:var(--teal);font-size:11px}
+
+  /* coin art */
+  .coin-art{position:relative}
+  .coin-art::before{
+    content:"";position:absolute;inset:-40px;border-radius:50%;max-width:calc(100% + 80px);
+    background:radial-gradient(closest-side,rgba(55,240,207,.22),rgba(55,240,207,0) 70%);
+    filter:blur(8px);pointer-events:none;
+  }
+  .coin-frame{
+    position:relative;border:1px solid rgba(55,240,207,.28);border-radius:20px;overflow:hidden;
+    background:#000;box-shadow:0 40px 90px -35px rgba(0,0,0,.95),0 0 60px -20px rgba(55,240,207,.35);
+  }
+  .coin-frame img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .coin-tag{
+    position:absolute;left:16px;bottom:16px;font-family:"Instrument Serif",Georgia,serif;
+    font-size:30px;line-height:1;color:#fff;letter-spacing:.02em;
+    text-shadow:0 4px 24px rgba(0,0,0,.9);pointer-events:none;
+  }
+  .coin-tag span{color:var(--teal)}
+
+  /* generic band */
+  .band{border-top:1px solid var(--line);padding:88px 0}
+  .label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+  .band h2{font-size:clamp(26px,3.6vw,40px);font-weight:400;line-height:1.15;letter-spacing:-.02em;max-width:22em}
+  .band .sub{margin-top:16px;color:var(--muted);font-weight:300;max-width:36em}
+
+  /* story */
+  .quote{
+    margin-top:38px;border-left:2px solid var(--teal);padding:6px 0 6px 24px;
+    font-family:"Instrument Serif",Georgia,serif;font-size:clamp(22px,3vw,32px);
+    line-height:1.28;max-width:24em;color:#f4f8f9;
+  }
+  .quote span{color:var(--teal)}
+  .story p{margin-top:22px;color:var(--muted);font-weight:300;max-width:36em}
+  .story p b{color:#dfe9ec;font-weight:500}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),rgba(10,19,24,.35));
+    border:1px solid var(--line);border-radius:12px;padding:28px;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .card:hover{border-color:rgba(55,240,207,.4);transform:translateY(-3px)}
+  .num{font-size:12px;color:var(--teal);letter-spacing:.12em;margin-bottom:22px}
+  .card h3{font-size:17px;font-weight:500;margin-bottom:10px;letter-spacing:-.01em}
+  .card p{font-size:14.5px;color:var(--muted);font-weight:300}
+
+  /* coin facts */
+  .facts{
+    margin-top:40px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,var(--panel),rgba(10,19,24,.4));overflow:hidden;
+  }
+  .fact{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:20px 26px;border-bottom:1px solid var(--line)}
+  .fact:last-child{border-bottom:0}
+  .fact span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .fact b{font-weight:500;font-size:16px;text-align:right}
+  .fact b.teal{color:var(--teal)}
+  .fact b.orange{color:var(--orange)}
+
+  /* buy */
+  .buy-box{
+    margin-top:40px;border:1px solid rgba(55,240,207,.35);border-radius:14px;padding:32px;
+    background:linear-gradient(180deg,rgba(55,240,207,.08),rgba(10,19,24,.5));
+  }
+  .buy-box h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+  .buy-box p{margin-top:12px;color:var(--muted);font-weight:300;max-width:36em}
+  .code-row{
+    margin-top:24px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35);
+    padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  }
+  .code-row .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .code-row .v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#dfe9ec;word-break:break-all}
+  .code-row .v span{color:var(--teal)}
+  .note{margin-top:18px;font-size:12.5px;color:#6f8088}
+
+  /* community */
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;overflow:hidden}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer .fine{font-size:12px;color:#68787f;max-width:46em}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .coin-art{max-width:460px;margin:0 auto}
+  }
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:64px 0 60px}
+    nav{display:none}
+    .band{padding:64px 0}
+    .wrap{padding:0 22px}
+    .fact{padding:16px 18px}
+    .buy-box{padding:24px}
+  }
+</style>
+</head>
+<body>
+  <div class="glow-wrap"><div class="glow"></div></div>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <img src="https://passageone-payments-n47g4w.freebuff.site/swish.png" alt="Swish coin art" width="36" height="36" />
+        <span class="brand-text"><b>Swish</b><span>$SWISH</span></span>
+      </a>
+      <nav>
+        <a href="#story">The story</a>
+        <a href="#coin">The coin</a>
+        <a href="#buy">Where to buy</a>
+      </nav>
+      <a class="nav-cta" href="#buy">Get $SWISH</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>$SWISH coin · on Solana</span>
+        <h1 class="serif">The next one could be a kid with <em>a dream.</em></h1>
+        <p class="lede">We look at Steph. We look at Joker. But one of those kids could be the next one. Swish is a coin built to help them get there — and to give back to kids that have a dream.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#buy">Get $SWISH</a>
+          <a class="btn btn-ghost" href="#story">Read the story</a>
+        </div>
+        <div class="trust">
+          <span><b class="tick">◆</b> Ticker: $SWISH</span>
+          <span><b class="tick">◆</b> Paired with SOL</span>
+          <span><b class="tick">◆</b> For kids with a dream</span>
+        </div>
+      </div>
+      <div class="coin-art">
+        <div class="coin-frame">
+          <img src="https://passageone-payments-n47g4w.freebuff.site/swish.png" alt="Basketball dropping through a glowing hoop with a teal swirl — the $SWISH coin" width="1024" height="1024" />
+          <div class="coin-tag">$<span>SWISH</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band story" id="story">
+    <div class="wrap">
+      <p class="label">The story</p>
+      <h2 class="serif">Every legend started as a kid with a dream.</h2>
+      <blockquote class="quote serif">
+        “We look at Steph. We look at Joker. But one of those kids could be the <span>next one.</span>”
+      </blockquote>
+      <p>That is the whole idea behind Swish. Somewhere out there is a kid with a ball, a hoop and a dream. They just need a shot.</p>
+      <p><b>This coin is here to give back to kids that have a dream.</b> When you hold $SWISH, you are part of that. You back the next generation. You help them get where they are going.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>See the next one</h3>
+          <p>We look at Steph. We look at Joker. One of those kids could be the next name we all cheer for.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Give them a shot</h3>
+          <p>Dreams need more than talent. Swish is built to help kids with a dream get the chance they deserve.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Grow it together</h3>
+          <p>A coin is a community. Every holder helps carry the idea further and keeps the dream alive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="coin">
+    <div class="wrap">
+      <p class="label">The coin</p>
+      <h2 class="serif">Simple. One name, one ticker, one purpose.</h2>
+      <div class="facts">
+        <div class="fact"><span>Name</span><b>Swish</b></div>
+        <div class="fact"><span>Ticker</span><b class="teal">$SWISH</b></div>
+        <div class="fact"><span>Network</span><b>Solana</b></div>
+        <div class="fact"><span>Pair</span><b class="orange">SOL / USDC</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="buy">
+    <div class="wrap">
+      <p class="label">Where to buy</p>
+      <h2 class="serif">Get $SWISH.</h2>
+      <p class="sub">The coin launches soon. The official contract address and buy link will be posted right here, and on the official X account.</p>
+      <div class="buy-box">
+        <h3>Contract address: coming soon</h3>
+        <p>Never buy from a link or address you saw in a random post. Always check that the address matches the one on this page.</p>
+        <div class="code-row">
+          <div>
+            <div class="k">Official contract</div>
+            <div class="v">TBA — <span>to be announced at launch</span></div>
+          </div>
+        </div>
+        <div class="code-row">
+          <div>
+            <div class="k">Official X</div>
+            <div class="v">TBA — <span>link will be added here</span></div>
+          </div>
+        </div>
+        <p class="note">$SWISH is a meme coin with no promise of financial return. Crypto is risky. Only buy what you can afford to lose.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Swish · $SWISH</span>
+      <span class="fine">Nothing on this page is financial advice. Crypto prices can go to zero. Only buy what you can afford to lose.</span>
+    </div>
+  </footer>
+</body>
+</html>
